@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Home, Utensils, Bell, Phone, MapPin, Clock3, ArrowRight, Smartphone, Settings, ChevronRight } from 'lucide-react'
+import { Home, Utensils, Bell, Phone, MapPin, Clock3, ArrowRight, Settings, ChevronRight } from 'lucide-react'
 const tabs = [{name:'Početna',icon:Home},{name:'Dnevna ponuda',icon:Utensils},{name:'Novosti',icon:Bell},{name:'Kontakt',icon:Phone}]
 interface BeforeInstallPromptEvent extends Event { prompt: () => Promise<void> }
 export default function App(){
