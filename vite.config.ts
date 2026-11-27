@@ -7,19 +7,19 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['popeye-icon.svg'],
+      includeAssets: ['popeye-icon.svg', 'popeye-logo.png'],
       manifest: {
         name: 'Bistro Popeye',
         short_name: 'Popeye',
         description: 'Jelovnik i informacije o Bistrou Popeye.',
         lang: 'hr',
-        theme_color: '#14251e',
-        background_color: '#f7f5ef',
+        theme_color: '#142c50',
+        background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',
         icons: [
-          { src: '/popeye-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: '/popeye-logo.png', sizes: 'any', type: 'image/png', purpose: 'any' },
         ],
       },
       workbox: {
