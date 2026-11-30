@@ -15,12 +15,17 @@ export async function onRequestPost({request,env}) {
     stage='device';
     const {token}=await request.json();
     if(typeof token!=='string'||token.length<30||token.length>4096) return json(400,stage);
-    stage='secret';
+    stage='secret_missing';
+    if(typeof env.FIREBASE_SERVICE_ACCOUNT!=='string'||!env.FIREBASE_SERVICE_ACCOUNT.trim()) return json(503,stage);
+    stage='secret_json';
     const sa=JSON.parse(env.FIREBASE_SERVICE_ACCOUNT);
+    stage='secret_fields';
     if(sa.project_id!==project||!sa.private_key||!sa.client_email) return json(503,stage);
+    stage='secret_key_format';
     const key=await crypto.subtle.importKey('pkcs8',Uint8Array.from(atob(sa.private_key.replace(/-----[^-]+-----|\s/g,'')),c=>c.charCodeAt(0)),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
     const now=Math.floor(Date.now()/1000);
     const assertion=b64(enc.encode(JSON.stringify({alg:'RS256',typ:'JWT'})))+'.'+b64(enc.encode(JSON.stringify({iss:sa.client_email,scope:'https://www.googleapis.com/auth/firebase.messaging',aud:'https://oauth2.googleapis.com/token',iat:now,exp:now+300})));
+    stage='secret_sign';
     const signed=assertion+'.'+b64(new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,enc.encode(assertion))));
     stage='oauth';
     const oauth=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion:signed})});
