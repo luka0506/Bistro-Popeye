@@ -21,7 +21,6 @@ export default function Admin(){
  const [panel,setPanel]=useState('orders')
  const [customerRecords,setCustomerRecords]=useState<{id:string;email:string;blocked:boolean}[]>([])
  const [customerStatus,setCustomerStatus]=useState('')
- useEffect(()=>{setCustomerRecords([]);if(uid!==adminUid)return;return onSnapshot(collection(db,'testCustomers'),s=>{setCustomerRecords(s.docs.map(d=>({id:d.id,email:String(d.data().email||''),blocked:d.data().blocked===true})));setCustomerStatus('')},()=>setCustomerStatus('Evidencija još nije dostupna. Potrebna su Firebase pravila.'))},[uid])
 
  const dateKey=(d:Date)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zagreb',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)
  const [reportDate,setReportDate]=useState(()=>dateKey(new Date()))
@@ -34,6 +33,7 @@ export default function Admin(){
  const [items,setItems]=useState<DailyItem[]>([])
  const change=(i:number,patch:Partial<DailyItem>)=>setItems(old=>old.map((v,j)=>j===i?{...v,...patch}:v))
  const [uid,setUid]=useState<string|null>(null),[ready,setReady]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[daily,setDaily]=useState(''),[news,setNews]=useState(''),[status,setStatus]=useState(''),[loaded,setLoaded]=useState(false),[busy,setBusy]=useState(false)
+ useEffect(()=>{setCustomerRecords([]);if(uid!==adminUid)return;return onSnapshot(collection(db,'testCustomers'),s=>{setCustomerRecords(s.docs.map(d=>({id:d.id,email:String(d.data().email||''),blocked:d.data().blocked===true})));setCustomerStatus('')},()=>setCustomerStatus('Evidencija još nije dostupna. Potrebna su Firebase pravila.'))},[uid])
  const [publishedItems,setPublishedItems]=useState<DailyItem[]>([])
  const [sold,setSold]=useState<string[]>([])
  const [soldBusy,setSoldBusy]=useState(false)
