@@ -24,7 +24,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/privacy\.html(?:\?|$)/],
+        navigateFallbackDenylist: [/^\/privacy(?:\.html)?\/?(?:\?|$)/],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
       },
     }),
